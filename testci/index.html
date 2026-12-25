@@ -66,7 +66,7 @@ var U=[
 ["com.akargi.iyilikkoyu","iyilik-koyu","İyilik Köyü","Çocuklar için iyilik yaptıkça büyüyen köy."],
 ["app.sonsigara","ferahla","Ferahla","Sigarayı bırakanlara gün ve para sayacı."],
 ["app.ehliyet.kurs","sofor-koltugu","Şoför Koltuğu","Ehliyet sınavına ders ders hazırlan."]
-], BEKLEYEN=["app.ehliyet.kurs"], ACIK=false; /* grup kurulup kanallara eklenince ACIK=true */
+], BEKLEYEN=["app.ehliyet.kurs"], ACIK=true;
 var K="testci",d={};try{d=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 function yaz(a){d[a]=1;try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}ciz()}
 function dugme(h,t,s,a){var x=document.createElement("a");x.className="dugme "+s;x.href=h;x.target="_blank";x.rel="noopener";x.textContent=t;x.onclick=function(){setTimeout(function(){yaz(a)},300)};return x}
