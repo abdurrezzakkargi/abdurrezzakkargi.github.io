@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android testçisi ol</title>
+<meta name="description" content="Bir kez gruba katıl, 6 uygulamayı yayından önce dene.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Android testçisi ol"><meta property="og:description" content="Bir kez gruba katıl, 6 uygulamayı yayından önce dene.">
+<meta property="og:image" content="https://abdurrezzakkargi.github.io/testci/kapak.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FBF7EF;color:#2B2622;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:31px;line-height:1.2;margin:0 0 8px;letter-spacing:-.3px}
+h2{font-size:21px;line-height:1.3;margin:40px 0 6px}
+p{margin:0 0 12px}
+.soluk{color:#6B6157}
+.uyari{border-left:4px solid #C8553D;padding:2px 0 2px 14px;margin:18px 0 0}
+a.dugme{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid #2E6B6B;color:#2E6B6B;font-weight:700;text-decoration:none;text-align:center;line-height:1.25}
+a.dugme.sira{background:#2E6B6B;color:#fff}
+a.dugme.tamam{border-color:#CFC5B5;color:#4E463E;background:transparent}
+a.dugme.tamam::before{content:"";flex:none;width:7px;height:13px;margin:-4px 11px 0 2px;border:solid #2E6B6B;border-width:0 3px 3px 0;transform:rotate(42deg)}
+a.dugme[hidden]{display:none}
+.sayac:empty{display:none}
+a.dugme:focus-visible{outline:3px solid #C8553D;outline-offset:3px}
+a.buyuk{min-height:56px;font-size:19px;margin-top:16px}
+ul{list-style:none;margin:16px 0 0;padding:0}
+li{display:grid;grid-template-columns:60px 1fr;gap:4px 14px;padding:18px 0;border-top:1px solid #E3D9C9}
+li img{width:60px;height:60px;border-radius:14px;display:block}
+li b{display:block;font-size:18px;line-height:1.3}
+li .soluk{font-size:15.5px;line-height:1.4}
+.ikili{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.bekle{grid-column:1/-1;margin:6px 0 0;font-size:15.5px;color:#6B6157}
+.sayac{font-weight:700}
+</style></head><body><main>
+<h1>Android testçimiz ol</h1>
+<p>Google, bir uygulamayı yayına almadan önce 12 kişinin 14 gün denemesini istiyor. O 12 kişiden biri ol.</p>
+<p class="uyari" id="android" hidden>Bu sayfayı Android telefonunda aç. iPhone ve bilgisayarda uygulamalar kurulmaz.</p>
+
+<p class="uyari" id="yakinda" hidden><b>Çok yakında açılıyor.</b> Son hazırlıkları yapıyoruz, bu sayfaya biraz sonra yeniden bak.</p>
+
+<h2>1. Gruba katıl</h2>
+<p>Bir kez katılman yeter. <b>Play Store'da hangi Gmail açıksa onunla gir</b>, yoksa uygulamalar görünmez.</p>
+<a class="dugme buyuk" id="grup" target="_blank" rel="noopener" href="https://groups.google.com/g/android-testcilerimiz">Gruba katıl</a>
+
+<h2>2. Uygulamaları kur</h2>
+<p>Önce "Testçi ol", açılan sayfada onayla. Sonra buraya dönüp "Yükle".</p>
+<p class="sayac" id="sayac" aria-live="polite"></p>
+<ul id="liste"></ul>
+
+<h2>3. 14 gün silme</h2>
+<p>Ara ara aç, gerçekten kullan. Takıldığın ya da beğenmediğin yeri bize yaz.</p>
+<p>Uygulama içinden bir şey satın alma, gerçek para çekilir.</p>
+
+<h2>"Bulunamadı" yazarsa</h2>
+<p>Play Store'da sağ üstteki resme dokun, gruba katıldığın Gmail'i seç. Yeni katıldıysan birkaç dakika bekleyip yeniden dene.</p>
+</main>
+<script>
+var U=[
+["app.kazadefteri","kaza","Kaza Defteri","Kaza namazı borcunu hesapla, kıldıkça kaydet."],
+["com.elifba.ogren","elifba","Elifbâ","Kur'an harflerini ve tecvidi adım adım öğren."],
+["app.ohbe","oh-be","Oh Be","Sök, sil, patlat. 39 küçük oyun."],
+["com.akargi.iyilikkoyu","iyilik-koyu","İyilik Köyü","Çocuklar için iyilik yaptıkça büyüyen köy."],
+["app.sonsigara","ferahla","Ferahla","Sigarayı bırakanlara gün ve para sayacı."],
+["app.ehliyet.kurs","sofor-koltugu","Şoför Koltuğu","Ehliyet sınavına ders ders hazırlan."]
+], BEKLEYEN=["app.ehliyet.kurs"], ACIK=false; /* grup kurulup kanallara eklenince ACIK=true */
+var K="testci",d={};try{d=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+function yaz(a){d[a]=1;try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}ciz()}
+function dugme(h,t,s,a){var x=document.createElement("a");x.className="dugme "+s;x.href=h;x.target="_blank";x.rel="noopener";x.textContent=t;x.onclick=function(){setTimeout(function(){yaz(a)},300)};return x}
+function ciz(){
+var L=document.getElementById("liste"),n=0,acik=0;L.textContent="";
+document.getElementById("grup").className="dugme buyuk "+(d.grup?"tamam":"sira");
+U.forEach(function(u){
+var li=document.createElement("li"),im=new Image(60,60),k=document.createElement("div"),b=document.createElement("b"),s=document.createElement("span");
+im.src=u[1]+".png";im.alt="";b.textContent=u[2];s.className="soluk";s.textContent=u[3];k.append(b,s);li.append(im,k);
+if(!ACIK){}else if(BEKLEYEN.indexOf(u[0])>=0){var p=document.createElement("p");p.className="bekle";p.textContent="Google onayı bekleniyor, yakında açılır.";li.append(p)}
+else{acik++;var t=d["t:"+u[0]],y=d["y:"+u[0]],i=document.createElement("div");if(y)n++;i.className="ikili";
+i.append(dugme("https://play.google.com/apps/testing/"+u[0],"Testçi ol",t?"tamam":(d.grup?"sira":""),"t:"+u[0]),dugme("https://play.google.com/store/apps/details?id="+u[0],"Yükle",y?"tamam":(t?"sira":""),"y:"+u[0]));li.append(i)}
+L.append(li)});
+document.getElementById("sayac").textContent=!ACIK?"":n===acik?"Hepsi tamam, teşekkürler!":n+" / "+acik+" uygulama kuruldu"}
+document.getElementById("grup").onclick=function(){setTimeout(function(){yaz("grup")},300)};
+if(!/Android/i.test(navigator.userAgent))document.getElementById("android").hidden=false;
+if(!ACIK){document.getElementById("yakinda").hidden=false;document.getElementById("grup").hidden=true}
+ciz();
+</script></body></html>
